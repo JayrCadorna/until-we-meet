@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff9f2">
+<title>Until I Can Hold Your Hand</title>
+<meta name="description" content="From my screen to your heart. A little love letter across the distance.">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><i>✦</i><i>♡</i><i>✧</i><i>✦</i><i>♡</i></div>
+<div class="shell">
+<header class="header">
+  <a class="brand" href="#" id="home"><span>♡</span> Until we meet.</a>
+  <button class="music" id="music" aria-pressed="false" title="Play background music"><span id="musicIcon">♫</span> <span id="musicLabel">Music off</span></button>
+</header>
+<main>
+<div class="journey" id="journey" hidden><div class="progress" id="progress" aria-label="Chapter navigation"></div><span id="counter"></span></div>
+<section class="chapter intro active" data-chapter="0">
+  <div class="intro-text"><div class="eyebrow">A little something, made for you</div>
+    <h1>Until I can<br><em>hold your hand.</em></h1>
+    <p>For all the things I wish I could say without a screen between us.</p>
+    <button class="primary" data-next>Open my heart <span>♡</span></button>
+    <div class="signature">From my screen to your heart.</div>
+  </div>
+  <button class="envelope-art" aria-label="Open your love letter" data-next><div class="stamp">WITH<br>LOVE <b>♡</b></div><div class="letter-paper"><span>To you,</span><div class="letter-lines"></div><strong>Always.</strong></div><div class="envelope-body"></div><div class="envelope-fold"></div><span class="wax">♥</span><span class="envelope-caption">A letter across the miles</span></button>
+</section>
+<section class="chapter" data-chapter="1" hidden>
+  <div class="center"><div class="eyebrow">Two hearts, one sky</div><h2>The distance between us.</h2><p>Right now, we live on opposite sides of a screen. But no matter how far away you are, you still feel close to my heart.</p></div>
+  <div class="distance-scene" id="distance">
+    <div class="orbit-line"></div><div class="moon" aria-hidden="true">☾</div>
+    <div class="portrait mine"><div class="photo" id="mePhoto"><span>J</span></div><span>Me</span></div>
+    <div class="center-heart" aria-hidden="true">♡</div>
+    <div class="portrait yours"><div class="photo" id="youPhoto"><span>♡</span></div><span>You</span></div>
+    <div class="distance-caption" id="distanceCaption">Miles apart, hearts together.</div>
+  </div>
+  <button class="secondary" id="closeBtn" aria-pressed="false">Bring us closer ♡</button>
+  <p class="reveal-text" id="distanceMessage" aria-live="polite" hidden>One day, I won't need a screen just to see you. I can't wait for that day.</p>
+</section>
+<section class="chapter maze-chapter" data-chapter="2" hidden>
+  <div class="center"><div class="eyebrow">Every step brings us closer</div><h2>Close the distance.</h2><p>Collect all five hearts, then find your way to me. No distance is too far for a little love.</p></div>
+  <div class="maze-legend">
+    <span><img src="images/her.webp" alt=""> You</span>
+    <span>♥ <strong id="mazeCount">0 / 5</strong></span>
+    <span><img src="images/me.webp" alt=""> Me</span>
+  </div>
+  <div class="maze-board" id="mazeBoard" role="group" aria-label="Close the distance maze. Use your arrow keys or directional buttons to move your photo.">
+    <div class="maze-walls" id="mazeWalls" aria-hidden="true"></div>
+    <div class="maze-hearts" id="mazeHearts" aria-hidden="true"></div>
+    <div id="mazeGoal" class="maze-token maze-goal"><img src="images/me.webp" alt="Me, waiting for you"></div>
+    <div id="mazePlayer" class="maze-token maze-player"><img src="images/her.webp" alt="You, moving toward me"></div>
+    <div class="maze-win" id="mazeWin" hidden>
+      <div class="maze-together"><span><img src="images/her.webp" alt="You"></span><b>♥</b><span><img src="images/me.webp" alt="Me"></span></div>
+      <h3>You found me! ♡</h3>
+      <p>Someday, this won't just be a game.</p>
+    </div>
+  </div>
+  <p class="maze-status" id="mazeStatus" role="status" aria-live="polite">Your first little step.</p>
+  <div class="maze-controls" role="group" aria-label="Movement controls">
+    <button type="button" data-move="up" class="maze-up" aria-label="Move up">↑</button>
+    <button type="button" data-move="left" class="maze-left" aria-label="Move left">←</button>
+    <button type="button" data-move="down" class="maze-down" aria-label="Move down">↓</button>
+    <button type="button" data-move="right" class="maze-right" aria-label="Move right">→</button>
+  </div>
+  <div class="maze-help"><span>Arrow keys, swipe, or tap a nearby square.</span><button type="button" id="mazeReset" class="text-button">Play again</button></div>
+  <p id="mazeLoveNote" class="reveal-text" hidden>Every obstacle you passed, every heart you collected, brought you a little closer to me. Until the day we finally meet, I'll be waiting with the biggest hug.</p>
+</section>
+<section class="chapter" data-chapter="3" hidden>
+  <div class="center"><div class="eyebrow">Little things, big feelings</div><h2>Things I love about you.</h2><p>Tap each heart to uncover a little piece of mine.</p></div>
+  <div class="heart-grid" id="heartGrid"></div><div class="count" id="heartCount">0 of 6 hearts opened</div>
+</section>
+<section class="chapter" data-chapter="4" hidden>
+  <div class="center"><div class="eyebrow">Whenever you need me</div><h2>Open when...</h2><p>Keep these letters close. They're here for the days I wish I could be beside you.</p></div>
+  <div class="letter-grid" id="letterGrid"></div>
+</section>
+<section class="chapter" data-chapter="5" hidden>
+  <div class="center"><div class="eyebrow">The future I look forward to</div><h2>Our someday list.</h2><p>There are so many firsts waiting for us. Mark the moments you're looking forward to, too.</p></div>
+  <div class="wish-paper" id="wishList"></div>
+  <p class="reveal-text" id="wishMessage" hidden>Someday, these won't just be wishes.</p>
+</section>
+<section class="chapter" data-chapter="6" hidden>
+  <div class="center"><div class="eyebrow">A note from your IT boy</div><h2>My heart, written in code.</h2><p>One last thing, before you go.</p></div>
+  <div class="final-paper"><div class="paper-top"><span>For my favorite person</span><span>♡</span></div><h3>JEN,</h3><div id="finalLetter" class="final-copy" aria-live="off"></div><button class="text-button" id="skipTyping">Read the whole letter</button><div class="ending" id="ending" hidden><div class="rule"></div><strong>Made with code, but written with my heart.</strong><p class="signature">With love, your IT boy. ♡</p><button class="secondary" id="hugBtn">Share a virtual hug</button><p id="hugMessage" class="reveal-text" hidden>A little virtual hug, from me to you. Until the real one. ♡</p></div></div>
+  <div class="code-note"><code>distance = temporary;<br>feelings = genuine;<br>you = myFavoritePerson;</code></div>
+  <button class="text-button" id="restart">Read it all again</button>
+</section>
+<nav class="chapter-nav" id="nav" hidden><button class="back" id="prev">Back</button><button class="primary" id="next">Next chapter ♡</button></nav>
+</main>
+<footer><span>Made with love, one line of code at a time.</span><span>♥</span></footer>
+</div>
+<audio id="soundtrack" loop preload="none" src="music.mp3"></audio>
+<dialog id="letterDialog"><button class="close" id="closeLetter" aria-label="Close letter">×</button><div class="dialog-heart">♡</div><h3 id="letterTitle"></h3><p id="letterBody"></p><div class="signature">I'm always cheering for you. ♡</div><button class="primary" id="foldLetter">Fold letter</button></dialog>
+<div id="confetti" aria-hidden="true"></div>
+</body>
+</html>
