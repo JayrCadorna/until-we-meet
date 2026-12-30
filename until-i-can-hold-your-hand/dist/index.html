@@ -82,7 +82,11 @@
 </section>
 <section class="chapter" data-chapter="6" hidden>
   <div class="center"><div class="eyebrow">A note from your IT boy</div><h2>My heart, written in code.</h2><p>One last thing, before you go.</p></div>
-  <div class="final-paper"><div class="paper-top"><span>For my favorite person</span><span>♡</span></div><h3>JEN,</h3><div id="finalLetter" class="final-copy" aria-live="off"></div><button class="text-button" id="skipTyping">Read the whole letter</button><div class="ending" id="ending" hidden><div class="rule"></div><strong>Made with code, but written with my heart.</strong><p class="signature">With love, your IT boy. ♡</p><button class="secondary" id="hugBtn">Share a virtual hug</button><p id="hugMessage" class="reveal-text" hidden>A little virtual hug, from me to you. Until the real one. ♡</p></div></div>
+  <div class="final-paper"><div class="paper-top"><span>For my favorite person</span><span>♡</span></div><h3>JEN,</h3><div id="finalLetter" class="final-copy" aria-live="off"></div><button class="text-button" id="skipTyping">Read the whole letter</button><div class="ending" id="ending" hidden><div class="rule"></div><strong>Made with code, but written with my heart.</strong><p class="signature">With love, your IT boy. ♡</p><button class="secondary" id="hugBtn">Share a virtual hug</button><p id="hugMessage" class="reveal-text" hidden>A little virtual hug, from me to you. Until the real one. ♡</p><div class="sunflower-surprise">
+  <span class="sunflower-kicker">One last surprise</span>
+  <p>Until I can finally give you real flowers, here's one that will never wilt.</p>
+  <button type="button" class="sunflower-open" id="openSunflower">Open your sunflower <span aria-hidden="true">✦</span></button>
+</div></div></div>
   <div class="code-note"><code>distance = temporary;<br>feelings = genuine;<br>you = myFavoritePerson;</code></div>
   <button class="text-button" id="restart">Read it all again</button>
 </section>
@@ -92,6 +96,10 @@
 </div>
 <audio id="soundtrack" loop preload="none" src="music.mp3"></audio>
 <dialog id="letterDialog"><button class="close" id="closeLetter" aria-label="Close letter">×</button><div class="dialog-heart">♡</div><h3 id="letterTitle"></h3><p id="letterBody"></p><div class="signature">I'm always cheering for you. ♡</div><button class="primary" id="foldLetter">Fold letter</button></dialog>
+<dialog id="sunflowerDialog" aria-label="For you, Jen — sunflower surprise">
+  <button type="button" id="closeSunflower" class="sunflower-return" autofocus>← Back to my letter</button>
+  <iframe id="sunflowerFrame" title="For you jen — animated sunflower"></iframe>
+</dialog>
 <div id="confetti" aria-hidden="true"></div>
 </body>
 </html>

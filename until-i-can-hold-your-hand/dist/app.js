@@ -138,3 +138,21 @@ $('mazeReset').addEventListener('click',()=>{
  drawMaze();
 });
 drawMaze();
+
+// Load and start the sunflower only when Jen opens the final surprise.
+const sunflowerDialog=$('sunflowerDialog'), sunflowerFrame=$('sunflowerFrame');
+$('openSunflower').addEventListener('click',()=>{
+ if(sunflowerDialog.open)return;
+ document.body.classList.add('sunflower-active');
+ sunflowerDialog.showModal();
+ sunflowerFrame.src='sunflower.html';
+});
+$('closeSunflower').addEventListener('click',()=>sunflowerDialog.close());
+sunflowerDialog.addEventListener('close',()=>{
+ sunflowerFrame.removeAttribute('src');
+ document.body.classList.remove('sunflower-active');
+ $('openSunflower').focus({preventScroll:true});
+});
+window.addEventListener('message',event=>{
+ if(event.source===sunflowerFrame.contentWindow && event.data==='sunflower:back' && sunflowerDialog.open){sunflowerDialog.close();}
+});
