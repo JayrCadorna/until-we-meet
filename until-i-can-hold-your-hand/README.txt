@@ -32,7 +32,7 @@ Collect all five hearts and walk to the destination to reveal the final message.
 
 FINAL SUNFLOWER SURPRISE
 In the last chapter, finish reading the letter or click Read the whole letter.
-Choose Open your sunflower to reveal the animated sunflower in a full-screen
+Choose Open your sunflower bouquet to reveal five animated sunflowers in a hand-tied bouquet in a full-screen
 scene. Press Back to my letter (or Escape) to return without losing progress.
 If music was enabled, it continues playing. The animation restarts each time
 it is opened. Keep dist/sunflower.html alongside dist/index.html.

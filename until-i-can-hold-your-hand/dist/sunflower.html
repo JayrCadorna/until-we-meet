@@ -1,25 +1,199 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000"><title>For You, Jen</title><style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000}canvas{display:block;width:100%;height:100%;touch-action:none} .message{position:absolute;left:50%;top:81%;transform:translate(-50%,-50%);width:min(85vw,340px);pointer-events:none;opacity:0;transition:opacity 1s} .message.visible{opacity:1} .ink{fill:none;stroke:#ffda83;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #e9a53b);stroke-dasharray:1;stroke-dashoffset:1} .visible .ink{animation:write 3.8s ease forwards;animation-delay:var(--delay,0s)}@keyframes write{to{stroke-dashoffset:0}} .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000"><title>A Bouquet for You, Jen</title><style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000}canvas{display:block;width:100%;height:100%;touch-action:none} .message{position:absolute;left:50%;top:87%;transform:translate(-50%,-50%);width:min(85vw,340px);pointer-events:none;opacity:0;transition:opacity 1s} .message.visible{opacity:1} .ink{fill:none;stroke:#ffda83;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #e9a53b);stroke-dasharray:1;stroke-dashoffset:1} .visible .ink{animation:write 3.8s ease forwards;animation-delay:var(--delay,0s)}@keyframes write{to{stroke-dashoffset:0}} .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-height:450px) and (orientation:landscape){.message{width:min(38vw,180px);top:84%}}
-</style></head><body><canvas id="sky" aria-label="A sunflower blooming from glowing stars"></canvas><div class="message" id="message"><span class="sr">for you jen</span><svg viewBox="0 0 320 90" aria-hidden="true"><g class="ink"><path pathLength="1" d="M12 55 Q24 48 34 22 Q44 1 48 13 Q51 28 27 43 Q24 62 15 78 Q8 87 10 74 Q14 57 45 49"/></g><path class="ink" style="--delay:.5s" pathLength="1" d="M45 49 C37 40 30 61 41 62 C53 63 59 41 48 43 Q43 50 61 48 Q68 40 70 44 L64 61 Q73 39 82 47 Q85 52 93 48"/><path class="ink" style="--delay:1s" pathLength="1" d="M106 47 Q97 67 110 60 Q121 55 126 43 Q116 75 105 82 Q91 88 104 73 Q117 64 137 49 C128 39 121 62 134 62 C146 62 151 40 140 44 Q137 51 155 48 Q148 66 159 61 Q170 56 175 43 Q167 65 180 59 L191 50"/><path class="ink" style="--delay:1.8s" pathLength="1" d="M207 47 Q198 75 188 82 Q176 88 185 74 Q195 65 220 51 Q233 39 229 48 Q224 57 215 54 Q211 68 230 59 L242 48 Q235 63 239 62 Q253 39 260 45 Q263 49 255 59 Q253 66 268 58 Q282 48 294 53"/><path class="ink" style="--delay:2.5s" pathLength="1" d="M211 34 l1 -2"/></svg></div><script>
-'use strict';
-const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),message=document.querySelector('#message');
-let W,H,S,cx,cy,dpr;const particles=[],stars=[],sprites=new Map();const rand=(a,b)=>a+Math.random()*(b-a),clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)};const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function resize(){W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,2);canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);S=Math.min(W/400,H/560);cx=W/2;cy=H*.32}addEventListener('resize',resize);resize();
-function sprite(color){if(sprites.has(color))return sprites.get(color);const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d'),r=g.createRadialGradient(16,16,0,16,16,16);r.addColorStop(0,color);r.addColorStop(.22,color);r.addColorStop(1,'transparent');g.fillStyle=r;g.fillRect(0,0,32,32);sprites.set(color,c);return c}
-const gold=['#ffce36','#ffd95d','#ffed98','#e9a31d','#ffb92b'],brown=['#a56527','#d29a46','#754019','#e4b15a','#512b15'],green=['#427d38','#76a74a','#a1c65d','#24532c'];const pick=a=>a[Math.floor(Math.random()*a.length)];
-function add(x,y,color,delay,size){particles.push({x,y,ox:Math.random(),oy:Math.random(),phase:rand(0,6.28),delay,size,sprite:sprite(color),dx:0,dy:0,vx:0,vy:0})}
-// Golden-angle phyllotaxis: dense spiral seed head.
-for(let i=0;i<1150;i++){let r=54*Math.sqrt(i/1150),a=i*2.399963;add(r*Math.cos(a),r*Math.sin(a),pick(brown),rand(1.1,2.6),rand(1.4,3.1))}
-// Two staggered rings of tapered, curved petals.
-for(let ring=0;ring<2;ring++){let n=ring?21:17;for(let j=0;j<n;j++){let a=j*2*Math.PI/n+ring*.15,L=ring?rand(65,83):rand(85,105),width=ring?15:19;for(let k=0;k<100;k++){let t=Math.random(),v=rand(-1,1),r=43+t*L,b=v*width*Math.pow(Math.sin(Math.PI*t),.8)+5*Math.sin(t*Math.PI);add(Math.cos(a)*r-Math.sin(a)*b,Math.sin(a)*r+Math.cos(a)*b,pick(gold),3+j/n*1.9+ring*.45+t*.45,rand(1.5,3.6))}}}
-// Curving stem and two pointed leaves.
-for(let i=0;i<480;i++){let t=Math.random();add(13*Math.sin(t*2.8)+rand(-4,4),45+t*195,pick(green),5.8+t*1.4,rand(1.6,3))}
-for(const [side,y,L] of [[-1,155,94],[1,190,85]]){for(let i=0;i<390;i++){let t=Math.random(),v=rand(-1,1);add(12+side*t*L,y-t*46+v*24*Math.sin(Math.PI*t),pick(green),6.5+t*1.2,rand(1.4,3.2))}}
-for(let i=0;i<170;i++)stars.push({x:Math.random(),y:Math.random(),p:rand(0,6.28),s:rand(.7,2.4)});
-const pointer={x:-9999,y:-9999};function move(e){pointer.x=e.clientX;pointer.y=e.clientY}canvas.addEventListener('pointermove',move);canvas.addEventListener('pointerleave',()=>{pointer.x=pointer.y=-9999});canvas.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')pointer.x=pointer.y=-9999});canvas.addEventListener('pointerdown',e=>{move(e);for(const p of particles){let dx=cx+p.x*S-e.clientX,dy=cy+p.y*S-e.clientY,d=Math.hypot(dx,dy);if(d<100*S){let f=(1-d/(100*S))*rand(2,9);p.vx+=dx/(d||1)*f;p.vy+=dy/(d||1)*f}}});
-const start=performance.now();let last=start;function frame(now){let dt=Math.min(2,(now-last)/16.667);last=now;let t=(now-start)/1000,age=reduced?20:t;ctx.clearRect(0,0,W,H);ctx.globalCompositeOperation='lighter';for(const s of stars){let x=((s.x+.003*t)%1)*W,y=((s.y-.004*t%1+1)%1)*H;ctx.globalAlpha=.12+.36*(.5+.5*Math.sin(t*1.4+s.p));let r=s.s*2;ctx.drawImage(sprite('#eacb82'),x-r,y-r,r*2,r*2)}let bloom=ease((age-8)/2),sway=reduced?0:Math.sin(t*1.25)*.045*bloom,beat=1+.09*bloom*Math.pow(.5+.5*Math.sin(t*2.7),5);for(const p of particles){let q=ease((age-p.delay)/2.4),a=sway*(1-clamp(p.y/250)),tx=cx+(p.x*Math.cos(a)-p.y*Math.sin(a)+Math.sin(t*.8)*3*bloom)*S,ty=cy+(p.x*Math.sin(a)+p.y*Math.cos(a))*S;let x=(p.ox*W+Math.sin(t*.5+p.phase)*22)*(1-q)+tx*q,y=(p.oy*H+Math.cos(t*.4+p.phase)*18)*(1-q)+ty*q;let dx=x-pointer.x,dy=y-pointer.y,d2=dx*dx+dy*dy;if(d2<6400&&d2>1){let d=Math.sqrt(d2),f=(1-d/80)*.65;p.vx+=dx/d*f*dt;p.vy+=dy/d*f*dt}p.vx=(p.vx-p.dx*.025*dt)*Math.pow(.89,dt);p.vy=(p.vy-p.dy*.025*dt)*Math.pow(.89,dt);p.dx+=p.vx*dt;p.dy+=p.vy*dt;let r=p.size*Math.max(.65,S)*(.65+.35*q);ctx.globalAlpha=Math.min(1,(.35+.65*q)*(.83+.17*Math.sin(t*1.8+p.phase))*beat);ctx.drawImage(p.sprite,x+p.dx-r,y+p.dy-r,r*2,r*2)}ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';if(age>10)message.classList.add('visible');requestAnimationFrame(frame)}requestAnimationFrame(frame);
 
-addEventListener('keydown',event=>{if(event.key==='Escape' && parent!==window)parent.postMessage('sunflower:back','*');});
+@media (prefers-reduced-motion:reduce){.message,.visible .ink{transition:none;animation:none;stroke-dashoffset:0}}
+</style></head><body><canvas id="sky" aria-label="Five sunflowers blooming into a bouquet of glowing stars"></canvas><div class="message" id="message"><span class="sr">for you jen</span><svg viewBox="0 0 320 90" aria-hidden="true"><g class="ink"><path pathLength="1" d="M12 55 Q24 48 34 22 Q44 1 48 13 Q51 28 27 43 Q24 62 15 78 Q8 87 10 74 Q14 57 45 49"/></g><path class="ink" style="--delay:.5s" pathLength="1" d="M45 49 C37 40 30 61 41 62 C53 63 59 41 48 43 Q43 50 61 48 Q68 40 70 44 L64 61 Q73 39 82 47 Q85 52 93 48"/><path class="ink" style="--delay:1s" pathLength="1" d="M106 47 Q97 67 110 60 Q121 55 126 43 Q116 75 105 82 Q91 88 104 73 Q117 64 137 49 C128 39 121 62 134 62 C146 62 151 40 140 44 Q137 51 155 48 Q148 66 159 61 Q170 56 175 43 Q167 65 180 59 L191 50"/><path class="ink" style="--delay:1.8s" pathLength="1" d="M207 47 Q198 75 188 82 Q176 88 185 74 Q195 65 220 51 Q233 39 229 48 Q224 57 215 54 Q211 68 230 59 L242 48 Q235 63 239 62 Q253 39 260 45 Q263 49 255 59 Q253 66 268 58 Q282 48 294 53"/><path class="ink" style="--delay:2.5s" pathLength="1" d="M211 34 l1 -2"/></svg></div><script>
+'use strict';
+const canvas=document.querySelector('canvas');
+const ctx=canvas.getContext('2d');
+const message=document.querySelector('#message');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TAU=Math.PI*2, clamp=x=>Math.max(0,Math.min(1,x)), ease=x=>{x=clamp(x);return x*x*(3-2*x)};
+let W,H,S,cx,cy,dpr;
+const particles=[],stars=[],sprites=new Map(),pointer={x:-1e5,y:-1e5};
+const random=(a,b)=>a+Math.random()*(b-a);
+const choose=a=>a[Math.floor(Math.random()*a.length)];
+const detail=innerWidth<=600?.78:1;
+const count=n=>Math.round(n*detail);
+function resize(){
+ W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,2);
+ canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ S=Math.min(W/385,H*.72/430);cx=W*.5;cy=H*.44;
+}
+addEventListener('resize',resize);resize();
+function sprite(color){
+ if(sprites.has(color))return sprites.get(color);
+ const c=document.createElement('canvas');c.width=c.height=32;
+ const g=c.getContext('2d'),gradient=g.createRadialGradient(16,16,0,16,16,16);
+ gradient.addColorStop(0,color);gradient.addColorStop(.23,color);gradient.addColorStop(.55,color+'48');gradient.addColorStop(1,'transparent');
+ g.fillStyle=gradient;g.fillRect(0,0,32,32);sprites.set(color,c);return c;
+}
+const starSprite=sprite('#f9deb0');
+function add(x,y,color,delay,size,layer=0){
+ particles.push({x,y,ox:Math.random(),oy:Math.random(),phase:random(0,TAU),delay,size,layer,sp:sprite(color),dx:0,dy:0,vx:0,vy:0});
+}
+const gold=['#ffca32','#ffd94c','#ffe58a','#e99a18','#fbb52b','#d98a0b'];
+const seed=['#4d2a13','#7a401b','#b8752c','#e2a34b','#5b341c','#9a6227'];
+const green=['#2b6335','#56843a','#81a84b','#a6c86b','#24482b'];
+const paper=['#b98b57','#d5aa72','#f3c990','#a8764d','#e6b986'];
+const ribbon=['#a34a43','#e88769','#f8ad8d','#cb6754','#f9c1a3'];
+// The flower heads form a balanced, five-stem hand-tied bouquet.
+// Back blossoms are generated first; the two foreground flowers overlap them slightly.
+const flowers=[
+ {x:0,y:-154,r:73,angle:.17,delay:0},
+ {x:-111,y:-100,r:64,angle:-.47,delay:.27},
+ {x:111,y:-101,r:64,angle:.51,delay:.48},
+ {x:-62,y:-31,r:68,angle:-.15,delay:.66},
+ {x:65,y:-28,r:70,angle:.32,delay:.89}
+];
+function insideHead(x,y,f){
+ const dx=x-f.x,dy=y-f.y,d=Math.hypot(dx,dy);
+ if(d<f.r*.43)return true;
+ if(d>f.r)return false;
+ const a=Math.atan2(dy,dx)-f.angle;
+ // Petal tips and valleys, approximated with a petal-shaped radial envelope.
+ return d < f.r*(.76+.24*Math.pow(.5+.5*Math.cos(a*15),.65));
+}
+function headVisible(x,y,idx){
+ for(let j=idx+1;j<flowers.length;j++)if(insideHead(x,y,flowers[j]))return false;
+ return true;
+}
+function inPolygon(x,y,poly){
+ let inside=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+ const [xi,yi]=poly[i],[xj,yj]=poly[j];
+ if((yi>y)!=(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)inside=!inside;
+ }return inside;
+}
+function fillPolygon(poly,n,palette,delay,layer,sizeRange=[1.4,2.4]){
+ const xs=poly.map(p=>p[0]),ys=poly.map(p=>p[1]);
+ let accepted=0;while(accepted<count(n)){
+ const x=random(Math.min(...xs),Math.max(...xs)),y=random(Math.min(...ys),Math.max(...ys));
+ if(inPolygon(x,y,poly)){add(x,y,choose(palette),delay+random(0,.7),random(...sizeRange),layer);accepted++;}
+ }
+}
+function line(a,b,n,palette,delay,layer,jitter=1.6){
+ for(let i=0;i<count(n);i++){const t=Math.random();add(a[0]+(b[0]-a[0])*t+random(-jitter,jitter),a[1]+(b[1]-a[1])*t+random(-jitter,jitter),choose(palette),delay+random(0,.55),random(1.2,2.5),layer);}
+}
+// Broad wrapping paper, tapering to the tied base.
+const backWrap=[[-136,10],[-94,8],[-19,42],[90,2],[137,13],[54,151],[29,192],[-28,192],[-53,150]];
+fillPolygon(backWrap,850,['#755031','#94673f','#c49a66','#d6b87b'],6.5,0,[1.5,2.7]);
+// Stems curve toward a common binding point, and remain visible above the wrapper.
+for(const f of flowers){
+ for(let i=0;i<count(200);i++){
+  const t=Math.random(), x=f.x*(1-t)*(1-t)+random(-3,3),y=f.y+(173-f.y)*t;
+  if(y>f.y+f.r*.26 && !flowers.some(g=>insideHead(x,y,g)))add(x,y,choose(green),5.6+t*1.2+random(0,.3),random(1.4,2.7),1);
+ }
+}
+// Pointed leaves with a center vein, rotated around the gathering stems.
+function leaf(x,y,ex,ey,width,delay){
+ const dx=ex-x,dy=ey-y,L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L;
+ for(let i=0;i<count(240);i++){
+  const t=Math.random(),v=random(-1,1),w=v*width*Math.pow(Math.sin(Math.PI*t),.9);
+  const px=x+dx*t+nx*w,py=y+dy*t+ny*w;
+  if(!flowers.some(f=>insideHead(px,py,f)))add(px,py,choose(green),delay+t*.65,random(1.3,2.7),2);
+ }
+ for(let i=0;i<count(75);i++){let t=Math.random(),px=x+dx*t+random(-.7,.7),py=y+dy*t+random(-.7,.7);
+ if(!flowers.some(f=>insideHead(px,py,f)))add(px,py,'#b8c979',delay+.45,random(.9,1.7),3);}
+}
+leaf(-50,56,-166,-8,24,6.0);leaf(55,49,166,-4,24,6.15);
+leaf(-15,90,-110,47,25,6.2);leaf(22,91,120,38,23,6.3);
+// Paper folds in front of the stems. Their edges are formed with the same particles.
+const leftWrap=[[-139,24],[-90,45],[-11,88],[26,169],[-23,188],[-53,151]];
+const rightWrap=[[132,20],[82,44],[15,77],[-26,169],[25,188],[58,149]];
+fillPolygon(leftWrap,700,paper,7.0,4);
+fillPolygon(rightWrap,760,['#bd925e','#e7b77c','#f7d29a','#d7a56c'],7.1,5);
+line([-138,24],[-23,188],120,['#ebce96','#f5d8a6'],7.3,6);
+line([132,20],[25,188],120,['#f1cd95','#ffe0aa'],7.35,6);
+line([-90,45],[-11,88],70,['#c29765','#f2cb93'],7.4,6);
+line([82,44],[15,77],70,['#d6a86e','#f3ca90'],7.4,6);
+// Bow: mathematically sampled closed loops, knot, and trailing ribbon ends.
+for(const side of [-1,1]){
+ for(let i=0;i<count(245);i++){
+  const t=Math.random(),s=Math.sin(Math.PI*t),u=side*(5+47*s),v=-17*Math.sin(TAU*t)+random(-4,4);
+  add(u,151+v,choose(ribbon),7.6+random(0,.6),random(1.2,2.5),7);
+ }
+ const tail=side<0?[[-7,151],[-15,171],[-39,198],[-26,193],[-24,209],[2,167]]:
+ [[7,151],[15,173],[37,203],[23,198],[20,212],[-2,168]];
+ fillPolygon(tail,165,ribbon,7.6,7,[1.3,2.4]);
+}
+for(let i=0;i<count(95);i++){const a=random(0,TAU),r=Math.sqrt(Math.random());add(Math.cos(a)*8*r,151+Math.sin(a)*7*r,choose(ribbon),7.8,random(1,2),8);}
+// Every bloom is constructed independently with golden-angle seed spirals and two petal rings.
+flowers.forEach((f,idx)=>{
+ const layer=10+idx*3;
+ for(let ring=0;ring<2;ring++){
+  const n=ring?19:15;
+  for(let j=0;j<n;j++){
+   const a=f.angle+TAU*j/n+ring*.125;
+   const length=f.r*(ring?random(.78,.88):random(.91,1.04));
+   const inner=f.r*.32,half=f.r*(ring?.10:.15);
+   for(let k=0;k<count(ring?27:48);k++){
+    const t=Math.random(),v=random(-1,1),rr=inner+(length-inner)*t;
+    const b=v*half*Math.pow(Math.sin(Math.PI*t),.72)+f.r*.035*Math.sin(Math.PI*t);
+    const x=f.x+Math.cos(a)*rr-Math.sin(a)*b,y=f.y+Math.sin(a)*rr+Math.cos(a)*b;
+    if(!headVisible(x,y,idx))continue;
+    add(x,y,choose(gold),2.9+f.delay+j/n*1.25+ring*.2+t*.45,random(1.3,2.8),layer+ring);
+   }
+  }
+ }
+ const m=count(530);
+ for(let i=0;i<m;i++){
+  const a=i*2.399963+f.angle,r=f.r*.365*Math.sqrt(i/m);
+  const x=f.x+r*Math.cos(a),y=f.y+r*Math.sin(a);
+  if(headVisible(x,y,idx)){
+   const palette=r<f.r*.12?seed.slice(0,3):seed;
+   add(x,y,choose(palette),1.1+f.delay+random(0,.9),random(1.3,2.35),layer+2);
+  }
+ }
+});
+particles.sort((a,b)=>a.layer-b.layer);
+for(let i=0;i<150;i++)stars.push({x:Math.random(),y:Math.random(),phase:random(0,TAU),r:random(.6,1.7)});
+function move(e){pointer.x=e.clientX;pointer.y=e.clientY;}
+function resetPointer(){pointer.x=pointer.y=-1e5;}
+canvas.addEventListener('pointermove',move);
+canvas.addEventListener('pointerleave',resetPointer);
+canvas.addEventListener('pointercancel',resetPointer);
+canvas.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')resetPointer();});
+canvas.addEventListener('pointerdown',e=>{
+ move(e);if(reduced)return;
+ for(const p of particles){
+  const dx=cx+p.x*S-e.clientX,dy=cy+p.y*S-e.clientY,d=Math.hypot(dx,dy),radius=Math.max(60,105*S);
+  if(d<radius){const f=(1-d/radius)*random(2,10);p.vx+=dx/(d||1)*f;p.vy+=dy/(d||1)*f;}
+ }
+});
+const start=performance.now();let last=start;
+function frame(now){
+ const dt=Math.min(2,Math.max(.01,(now-last)/16.667));last=now;
+ const t=(now-start)/1000,age=reduced?20:t,breath=ease((age-9)/2);
+ ctx.clearRect(0,0,W,H);ctx.globalCompositeOperation='lighter';
+ for(const s of stars){
+  const x=((s.x+(reduced?0:t*.002))%1)*W,y=((s.y-(reduced?0:t*.003)%1+1)%1)*H,r=s.r*2;
+  ctx.globalAlpha=.13+.36*(.5+.5*Math.sin((reduced?0:t)*1.3+s.phase));ctx.drawImage(starSprite,x-r,y-r,r*2,r*2);
+ }
+ const swing=reduced?0:Math.sin(t*1.12)*.026*breath,beat=reduced?1:1+.10*breath*Math.pow(.5+.5*Math.sin(t*2.6),6);
+ for(const p of particles){
+  const q=ease((age-p.delay)/2.15),bend=1-clamp((p.y+200)/405),a=swing*bend;
+  const tx=cx+(p.x*Math.cos(a)-(p.y-150)*Math.sin(a))*S;
+  const ty=cy+(p.x*Math.sin(a)+(p.y-150)*Math.cos(a)+150)*S;
+  const x=(p.ox*W+Math.sin(t*.43+p.phase)*17)*(1-q)+tx*q;
+  const y=(p.oy*H+Math.cos(t*.38+p.phase)*13)*(1-q)+ty*q;
+  if(!reduced){
+   const dx=x-pointer.x,dy=y-pointer.y,d2=dx*dx+dy*dy;
+   if(d2<4900&&d2>1){const d=Math.sqrt(d2),force=(1-d/70)*.48;p.vx+=dx/d*force*dt;p.vy+=dy/d*force*dt;}
+   const friction=Math.pow(.88,dt);
+   p.vx=(p.vx-p.dx*.027*dt)*friction;p.vy=(p.vy-p.dy*.027*dt)*friction;
+   p.dx+=p.vx*dt;p.dy+=p.vy*dt;
+  }
+  const r=p.size*Math.max(.60,S)*(.58+.42*q);
+  ctx.globalAlpha=Math.min(1,(.22+.65*q)*(.88+.12*Math.sin((reduced?0:t)*1.8+p.phase))*beat);
+  ctx.drawImage(q<.27?starSprite:p.sp,x+p.dx-r,y+p.dy-r,r*2,r*2);
+ }
+ ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+ if(age>10.25)message.classList.add('visible');
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+addEventListener('keydown',event=>{if(event.key==='Escape'&&parent!==window)parent.postMessage('sunflower:back','*');});
 </script></body></html>
